@@ -1,0 +1,145 @@
+/* ==========================================================================
+   YAAVUM Admin Panel — Platform Settings & Governance (css/admin/settings.css)
+   ========================================================================== */
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.settings-nav {
+  background: var(--yv-surface);
+  border: 1px solid var(--yv-border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  position: sticky;
+  top: calc(var(--header-height) + 18px);
+}
+
+.settings-nav__btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--yv-text-secondary);
+  text-align: left;
+  transition: background var(--transition-fast), color var(--transition-fast);
+  margin-bottom: 2px;
+}
+
+.settings-nav__btn:hover {
+  background: var(--yv-surface-hover);
+  color: var(--yv-primary-900);
+}
+
+.settings-nav__btn.active {
+  background: var(--yv-accent-50);
+  color: var(--yv-accent-600);
+}
+
+.settings-panel {
+  display: none;
+}
+
+.settings-panel.active {
+  display: block;
+}
+
+.setting-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--yv-border);
+}
+
+.setting-toggle-row:last-child {
+  border-bottom: none;
+}
+
+.setting-toggle-row__title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--yv-text-primary);
+}
+
+.setting-toggle-row__desc {
+  font-size: 0.78rem;
+  color: var(--yv-text-muted);
+  margin-top: 2px;
+}
+
+.district-pill-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--yv-border);
+  background: var(--yv-surface-alt);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.district-pill-toggle.active {
+  background: var(--yv-accent-50);
+  border-color: var(--yv-accent-500);
+  color: var(--yv-primary-900);
+}
+
+.district-toggle-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.rbac-check {
+  color: var(--yv-success);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.rbac-dash {
+  color: var(--yv-text-muted);
+}
+
+.doc-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.doc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid var(--yv-border);
+  border-radius: var(--radius-sm);
+  background: var(--yv-surface-alt);
+  font-size: 0.84rem;
+}
+
+@media (max-width: 900px) {
+  .settings-layout { grid-template-columns: 1fr; }
+  .settings-nav {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+  }
+  .settings-nav__btn {
+    white-space: nowrap;
+    width: auto;
+    margin-bottom: 0;
+  }
+}

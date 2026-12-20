@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customers — YAAVUM Admin Console</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+    <link rel="stylesheet" href="../css/common/variables.css" />
+    <link rel="stylesheet" href="../css/common/reset.css" />
+    <link rel="stylesheet" href="../css/common/typography.css" />
+    <link rel="stylesheet" href="../css/common/buttons.css" />
+    <link rel="stylesheet" href="../css/common/forms.css" />
+    <link rel="stylesheet" href="../css/common/sidebar.css" />
+    <link rel="stylesheet" href="../css/common/header.css" />
+    <link rel="stylesheet" href="../css/common/responsive.css" />
+    <link rel="stylesheet" href="../css/admin/customers.css" />
+  </head>
+  <body data-page="customers" data-title="Customers">
+    <div class="app-shell">
+      <div id="sidebar-mount"></div>
+
+      <div class="app-main">
+        <div id="header-mount"></div>
+
+        <main class="page-content">
+          <div class="page-header">
+            <div>
+              <div class="page-header__title"><h1>Customer Accounts</h1></div>
+              <p class="page-header__subtitle">
+                Manage families, educational institutions, businesses, and
+                community organisers with consent records.
+              </p>
+            </div>
+            <div class="page-header__actions">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="export-customers-btn"
+              >
+                Export CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="segment-pills" id="segment-pills"></div>
+
+          <section class="card">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <div class="search-box">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input
+                    type="search"
+                    id="customer-search"
+                    class="form-control"
+                    placeholder="Search name, ID, email, phone..."
+                  />
+                </div>
+                <select
+                  id="customer-status-filter"
+                  class="form-select filter-select"
+                >
+                  <option value="">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Flagged">Flagged</option>
+                  <option value="Deletion Requested">Deletion Requested</option>
+                </select>
+                <select
+                  id="customer-district-filter"
+                  class="form-select filter-select"
+                >
+                  <option value="">All Districts</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Customer Account</th>
+                    <th>Segment</th>
+                    <th>District &amp; Language</th>
+                    <th>Activity</th>
+                    <th>Consent Timestamp</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="customers-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="table-footer">
+              <span id="customers-count-label">Showing 0 accounts</span>
+              <span
+                >Data deletion requests follow Blueprint Section 5.2 &amp;
+                19</span
+              >
+            </div>
+          </section>
+        </main>
+
+        <div id="footer-mount"></div>
+      </div>
+    </div>
+
+    <script src="../js/common/navigation.js"></script>
+    <script src="../js/common/auth.js"></script>
+    <script src="../js/common/modal.js"></script>
+    <script src="../js/common/sidebar.js"></script>
+    <script src="../js/common/header.js"></script>
+    <script src="../js/admin/customers.js"></script>
+  </body>
+</html>

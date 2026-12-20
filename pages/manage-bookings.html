@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookings &amp; Quotations — YAAVUM Admin Console</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/common/variables.css" />
+  <link rel="stylesheet" href="../css/common/reset.css" />
+  <link rel="stylesheet" href="../css/common/typography.css" />
+  <link rel="stylesheet" href="../css/common/buttons.css" />
+  <link rel="stylesheet" href="../css/common/forms.css" />
+  <link rel="stylesheet" href="../css/common/sidebar.css" />
+  <link rel="stylesheet" href="../css/common/header.css" />
+  <link rel="stylesheet" href="../css/common/responsive.css" />
+  <link rel="stylesheet" href="../css/admin/bookings.css" />
+</head>
+<body data-page="bookings" data-title="Bookings & Quotations">
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+
+    <div class="app-main">
+      <div id="header-mount"></div>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <div class="page-header__title">
+              <h1>Bookings &amp; Quotations</h1>
+              <span class="badge badge-purple no-dot">Phase 2/3 Tracker</span>
+            </div>
+            <p class="page-header__subtitle">Structured quotation revisions, timestamped confirmations, and dispute tracking (Blueprint Section 7).</p>
+          </div>
+        </div>
+
+        <!-- Phased Booking Model Strip -->
+        <section class="phase-strip" aria-label="Phased booking roadmap">
+          <div class="phase-step active">
+            <div class="phase-step__tag">MVP • Live</div>
+            <div class="phase-step__name">Enquiry-Led</div>
+            <div class="phase-step__desc">Customer &amp; vendor agree terms directly</div>
+          </div>
+          <div class="phase-step active">
+            <div class="phase-step__tag">Phase 2 • Pilot</div>
+            <div class="phase-step__name">Structured Quotes</div>
+            <div class="phase-step__desc">Revisions, timestamps &amp; status history</div>
+          </div>
+          <div class="phase-step">
+            <div class="phase-step__tag">Phase 3 • Deferred</div>
+            <div class="phase-step__name">Online Payments</div>
+            <div class="phase-step__desc">Only after regulated gateway &amp; tax design</div>
+          </div>
+          <div class="phase-step">
+            <div class="phase-step__tag">Phase 4 • Future</div>
+            <div class="phase-step__name">Multi-Vendor Plan</div>
+            <div class="phase-step__desc">Calendars, bundles &amp; automated reminders</div>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card__top"><span class="stat-card__label">Tracked Records</span></div>
+            <div class="stat-card__value" id="bkg-stat-total">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__top"><span class="stat-card__label">Confirmed / Completed</span></div>
+            <div class="stat-card__value text-success" id="bkg-stat-confirmed">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__top"><span class="stat-card__label">Agreed Pilot Value</span></div>
+            <div class="stat-card__value" id="bkg-stat-value">₹0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__top"><span class="stat-card__label">Disputed Cases</span></div>
+            <div class="stat-card__value text-danger" id="bkg-stat-disputed">0</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <div class="search-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="booking-search" class="form-control" placeholder="Search booking ID, quote ref, customer, vendor..." />
+              </div>
+              <select id="booking-status-filter" class="form-select filter-select">
+                <option value="">All Statuses</option>
+                <option>Quotation Sent</option>
+                <option>Change Requested</option>
+                <option>Confirmed</option>
+                <option>Completed</option>
+                <option>Disputed</option>
+                <option>Cancelled</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Booking / Quote Ref</th>
+                  <th>Customer → Vendor</th>
+                  <th>Occasion &amp; District</th>
+                  <th>Event Date</th>
+                  <th>Amount &amp; Settlement</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <div id="footer-mount"></div>
+    </div>
+  </div>
+
+  <script src="../js/common/navigation.js"></script>
+  <script src="../js/common/auth.js"></script>
+  <script src="../js/common/modal.js"></script>
+  <script src="../js/common/sidebar.js"></script>
+  <script src="../js/common/header.js"></script>
+  <script src="../js/admin/bookings.js"></script>
+</body>
+</html>

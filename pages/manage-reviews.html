@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reviews &amp; Moderation — YAAVUM Admin Console</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/common/variables.css" />
+  <link rel="stylesheet" href="../css/common/reset.css" />
+  <link rel="stylesheet" href="../css/common/typography.css" />
+  <link rel="stylesheet" href="../css/common/buttons.css" />
+  <link rel="stylesheet" href="../css/common/forms.css" />
+  <link rel="stylesheet" href="../css/common/sidebar.css" />
+  <link rel="stylesheet" href="../css/common/header.css" />
+  <link rel="stylesheet" href="../css/common/responsive.css" />
+  <link rel="stylesheet" href="../css/admin/reviews.css" />
+</head>
+<body data-page="reviews" data-title="Reviews & Moderation">
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+
+    <div class="app-main">
+      <div id="header-mount"></div>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <div class="page-header__title"><h1>Reviews &amp; Trust Moderation</h1></div>
+            <p class="page-header__subtitle">Enforce transparent review policies, detect promotional spam, and distinguish verified-booking reviews.</p>
+          </div>
+        </div>
+
+        <section class="rating-summary-grid">
+          <div class="card rating-big">
+            <div class="rating-big__score" id="avg-rating-score">0.0</div>
+            <div class="stars">★★★★★</div>
+            <p class="text-xs text-muted" id="total-reviews-count">—</p>
+          </div>
+          <div class="card card-body">
+            <h3 style="margin-bottom:12px;">Rating Score Distribution</h3>
+            <div class="rating-bars" id="rating-bars-container"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-tab="all">All Reviews <span class="tab-count" id="rev-tab-all">0</span></button>
+            <button type="button" class="tab-btn" data-tab="pending">Pending Review <span class="tab-count" id="rev-tab-pending">0</span></button>
+            <button type="button" class="tab-btn" data-tab="flagged">Flagged <span class="tab-count" id="rev-tab-flagged">0</span></button>
+            <button type="button" class="tab-btn" data-tab="approved">Approved <span class="tab-count" id="rev-tab-approved">0</span></button>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <div class="search-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="review-search" class="form-control" placeholder="Search vendor, customer, comment or flag..." />
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card-list" id="reviews-list"></div>
+        </section>
+      </main>
+
+      <div id="footer-mount"></div>
+    </div>
+  </div>
+
+  <script src="../js/common/navigation.js"></script>
+  <script src="../js/common/auth.js"></script>
+  <script src="../js/common/modal.js"></script>
+  <script src="../js/common/sidebar.js"></script>
+  <script src="../js/common/header.js"></script>
+  <script src="../js/admin/reviews.js"></script>
+</body>
+</html>

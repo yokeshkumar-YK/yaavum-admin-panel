@@ -1,0 +1,90 @@
+/* ==========================================================================
+   YAAVUM Admin Panel — Services Taxonomy (css/admin/services.css)
+   12 Explore Services Groups + Multi-service Pricing Models
+   ========================================================================== */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.service-card {
+  background: var(--yv-surface);
+  border: 1px solid var(--yv-border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.service-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.service-card.urgent {
+  border-color: var(--yv-urgent-border);
+  background: linear-gradient(180deg, var(--yv-urgent-bg) 0%, #FFFFFF 34%);
+}
+
+.service-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.service-order {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--yv-primary-700);
+  background: var(--yv-accent-50);
+  border: 1px solid var(--yv-accent-100);
+  border-radius: var(--radius-xs);
+  padding: 2px 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.service-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--yv-surface-alt);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--yv-border);
+}
+
+.service-card__metrics strong {
+  display: block;
+  font-size: 1.05rem;
+  color: var(--yv-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.service-card__metrics span {
+  font-size: 0.71rem;
+  color: var(--yv-text-muted);
+}
+
+.service-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--yv-border);
+}
+
+@media (max-width: 1120px) {
+  .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .services-grid { grid-template-columns: 1fr; }
+}

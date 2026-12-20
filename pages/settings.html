@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings &amp; Policies — YAAVUM Admin Console</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/common/variables.css" />
+  <link rel="stylesheet" href="../css/common/reset.css" />
+  <link rel="stylesheet" href="../css/common/typography.css" />
+  <link rel="stylesheet" href="../css/common/buttons.css" />
+  <link rel="stylesheet" href="../css/common/forms.css" />
+  <link rel="stylesheet" href="../css/common/sidebar.css" />
+  <link rel="stylesheet" href="../css/common/header.css" />
+  <link rel="stylesheet" href="../css/common/responsive.css" />
+  <link rel="stylesheet" href="../css/admin/settings.css" />
+</head>
+<body data-page="settings" data-title="Settings & Policies">
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+
+    <div class="app-main">
+      <div id="header-mount"></div>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <div class="page-header__title"><h1>Platform Settings &amp; Governance</h1></div>
+            <p class="page-header__subtitle">Configure Tamil Nadu pilot scope, funeral safeguards, trust rules, RBAC permissions &amp; audit logs.</p>
+          </div>
+          <div class="page-header__actions">
+            <button type="button" class="btn btn-danger-outline" id="reset-demo-btn">Reset Demo Data</button>
+          </div>
+        </div>
+
+        <div class="settings-layout">
+          <nav class="settings-nav" aria-label="Settings sections">
+            <button type="button" class="settings-nav__btn active" data-panel="general">General &amp; Pilot</button>
+            <button type="button" class="settings-nav__btn" data-panel="trust">Trust &amp; Funeral Policy</button>
+            <button type="button" class="settings-nav__btn" data-panel="rbac">Roles &amp; Permissions</button>
+            <button type="button" class="settings-nav__btn" data-panel="compliance">Legal Checklist</button>
+            <button type="button" class="settings-nav__btn" data-panel="audit">Audit Log</button>
+          </nav>
+
+          <div>
+            <!-- General Settings -->
+            <section class="card settings-panel active" id="panel-general">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">General Marketplace Settings</h2>
+                  <p class="card-subtitle">Core identity, language defaults &amp; pilot district rollout</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <form id="general-settings-form">
+                  <div class="form-grid" style="margin-bottom:20px;">
+                    <div class="form-group">
+                      <label class="form-label">Platform Name</label>
+                      <input type="text" name="platformName" class="form-control" />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Default Content Languages</label>
+                      <select name="defaultLanguage" class="form-select">
+                        <option>EN / TA (Bilingual)</option>
+                        <option>English First</option>
+                        <option>Tamil First</option>
+                      </select>
+                    </div>
+                    <div class="form-group full">
+                      <label class="form-label">Tagline</label>
+                      <input type="text" name="tagline" class="form-control" />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Booking Mode (Section 7)</label>
+                      <select name="bookingMode" class="form-select">
+                        <option>Enquiry-First (MVP)</option>
+                        <option>Structured Quotation (Phase 2)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Target First-Response SLA (mins)</label>
+                      <input type="number" name="slaTargetMins" class="form-control" min="5" max="1440" />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Monitored Support Phone</label>
+                      <input type="text" name="supportPhone" class="form-control" />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Support Email</label>
+                      <input type="email" name="supportEmail" class="form-control" />
+                    </div>
+                    <div class="form-group full">
+                      <label class="form-label">Named Grievance / Accountability Contact (Section 24)</label>
+                      <input type="text" name="grievanceOfficer" class="form-control" />
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Save General Settings</button>
+                </form>
+
+                <hr style="border:none;border-top:1px solid var(--yv-border);margin:24px 0;" />
+                <h3 style="margin-bottom:6px;">Active Tamil Nadu Pilot Districts (Section 15)</h3>
+                <p class="text-sm text-muted" style="margin-bottom:12px;">Click a district to enable or pause vendor discovery coverage.</p>
+                <div class="district-toggle-grid" id="district-toggles-wrap"></div>
+              </div>
+            </section>
+
+            <!-- Trust & Funeral Safeguards -->
+            <section class="card settings-panel" id="panel-trust">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Trust, Consent &amp; Funeral Dignity Safeguards</h2>
+                  <p class="card-subtitle">Operational controls derived from Blueprint Sections 9 &amp; 10</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="setting-toggle-row">
+                  <div>
+                    <div class="setting-toggle-row__title">Manual Vendor Approval Gate</div>
+                    <div class="setting-toggle-row__desc">Require admin/moderator review before publishing new vendor profiles.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" id="toggle-manualVendorApproval" data-setting-key="manualVendorApproval" /><span class="switch-slider"></span></label>
+                </div>
+                <div class="setting-toggle-row">
+                  <div>
+                    <div class="setting-toggle-row__title">Record Customer Consent Before Contact Sharing</div>
+                    <div class="setting-toggle-row__desc">Log explicit consent timestamp on every enquiry before dispatching to vendors.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" id="toggle-requireConsentBeforeShare" data-setting-key="requireConsentBeforeShare" /><span class="switch-slider"></span></label>
+                </div>
+                <div class="setting-toggle-row">
+                  <div>
+                    <div class="setting-toggle-row__title">Show Indicative Price Disclaimer</div>
+                    <div class="setting-toggle-row__desc">Clearly label starting prices as indicative estimates with explicit price units.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" id="toggle-showIndicativePriceDisclaimer" data-setting-key="showIndicativePriceDisclaimer" /><span class="switch-slider"></span></label>
+                </div>
+                <div class="setting-toggle-row">
+                  <div>
+                    <div class="setting-toggle-row__title">Urgent Funeral Opt-in Vendors Only (Section 10)</div>
+                    <div class="setting-toggle-row__desc">Display only providers who explicitly opted into urgent enquiries and confirmed response SLAs.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" id="toggle-funeralUrgentOptInOnly" data-setting-key="funeralUrgentOptInOnly" /><span class="switch-slider"></span></label>
+                </div>
+                <div class="setting-toggle-row">
+                  <div>
+                    <div class="setting-toggle-row__title">Block Promotional Messages to Bereaved Families</div>
+                    <div class="setting-toggle-row__desc">Disable automated marketing follow-ups for all Funeral &amp; Mourning enquiries.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" id="toggle-funeralNoPromoMessages" data-setting-key="funeralNoPromoMessages" /><span class="switch-slider"></span></label>
+                </div>
+                <div class="setting-toggle-row">
+                  <div>
+                    <div class="setting-toggle-row__title">Minimal Data Collection for Urgent Funeral Callback</div>
+                    <div class="setting-toggle-row__desc">Ask only callback number, approximate location, service required and urgency without mandatory account creation.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" id="toggle-funeralMinimalFieldsOnly" data-setting-key="funeralMinimalFieldsOnly" /><span class="switch-slider"></span></label>
+                </div>
+                <div class="setting-toggle-row">
+                  <div>
+                    <div class="setting-toggle-row__title">Auto-Flag Suspicious Promo Links in Reviews</div>
+                    <div class="setting-toggle-row__desc">Queue reviews containing external phone numbers or discount spam for moderator review.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" id="toggle-autoFlagSuspiciousLinks" data-setting-key="autoFlagSuspiciousLinks" /><span class="switch-slider"></span></label>
+                </div>
+              </div>
+            </section>
+
+            <!-- RBAC Matrix -->
+            <section class="card settings-panel" id="panel-rbac">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Roles &amp; Permissions Matrix (Section 14)</h2>
+                  <p class="card-subtitle">Reference governance rules enforced by backend authentication in production</p>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Role</th>
+                      <th>Approve Vendors</th>
+                      <th>Moderate Reviews</th>
+                      <th>Edit Taxonomy</th>
+                      <th>Handle Support</th>
+                      <th>Platform Settings</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Administrator</strong></td><td class="rbac-check">✓</td><td class="rbac-check">✓</td><td class="rbac-check">✓</td><td class="rbac-check">✓</td><td class="rbac-check">✓</td></tr>
+                    <tr><td><strong>Content Moderator</strong></td><td class="rbac-check">✓</td><td class="rbac-check">✓</td><td class="rbac-check">✓</td><td class="rbac-dash">—</td><td class="rbac-dash">—</td></tr>
+                    <tr><td><strong>Support Agent</strong></td><td class="rbac-dash">—</td><td class="rbac-dash">—</td><td class="rbac-dash">—</td><td class="rbac-check">✓</td><td class="rbac-dash">—</td></tr>
+                    <tr><td><strong>Vendor</strong></td><td class="rbac-dash">—</td><td class="rbac-dash">—</td><td class="rbac-dash">—</td><td class="rbac-dash">—</td><td class="rbac-dash">—</td></tr>
+                    <tr><td><strong>Customer</strong></td><td class="rbac-dash">—</td><td class="rbac-dash">—</td><td class="rbac-dash">—</td><td class="rbac-dash">—</td><td class="rbac-dash">—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Legal Compliance Checklist -->
+            <section class="card settings-panel" id="panel-compliance">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">India Pre-Launch Compliance Checklist (Section 19)</h2>
+                  <p class="card-subtitle">Items requiring legal, tax &amp; privacy review before public launch</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="doc-checklist">
+                  <div class="doc-row"><span>Business entity, founder agreements &amp; brand ownership</span><span class="badge badge-warning">Pending Review</span></div>
+                  <div class="doc-row"><span>Terms of use, vendor agreement, privacy notice &amp; grievance contact</span><span class="badge badge-warning">Draft Ready</span></div>
+                  <div class="doc-row"><span>Indian data protection consent, deletion &amp; retention safeguards</span><span class="badge badge-info">In Progress</span></div>
+                  <div class="doc-row"><span>GST &amp; invoicing review for subscriptions, lead fees &amp; commissions</span><span class="badge badge-neutral">Deferred (Post-Pilot)</span></div>
+                  <div class="doc-row"><span>Payment gateway, settlement, refund &amp; KYC readiness (Phase 3)</span><span class="badge badge-neutral">Deferred (Phase 3)</span></div>
+                  <div class="doc-row"><span>Transport / ambulance / funeral local permissions verification</span><span class="badge badge-warning">Ongoing Check</span></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Audit Log -->
+            <section class="card settings-panel" id="panel-audit">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Administrator Audit Log</h2>
+                  <p class="card-subtitle">Chronological trace of sensitive operations recorded in this browser session</p>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Entity</th></tr>
+                  </thead>
+                  <tbody id="audit-log-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <div id="footer-mount"></div>
+    </div>
+  </div>
+
+  <script src="../js/common/navigation.js"></script>
+  <script src="../js/common/auth.js"></script>
+  <script src="../js/common/modal.js"></script>
+  <script src="../js/common/sidebar.js"></script>
+  <script src="../js/common/header.js"></script>
+  <script src="../js/admin/settings.js"></script>
+</body>
+</html>

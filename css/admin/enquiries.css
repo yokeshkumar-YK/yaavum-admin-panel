@@ -1,0 +1,62 @@
+/* ==========================================================================
+   YAAVUM Admin Panel — Enquiries Management (css/admin/enquiries.css)
+   MVP Enquiry-First Marketplace Workflow & Urgent Funeral Queue
+   ========================================================================== */
+
+.sla-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sla-pill.fast { color: var(--yv-success); }
+.sla-pill.slow { color: var(--yv-warning); }
+.sla-pill.overdue { color: var(--yv-danger); }
+
+.enquiry-urgent-row {
+  background: var(--yv-urgent-bg) !important;
+}
+
+.enquiry-urgent-row:hover {
+  background: #F6E5E8 !important;
+}
+
+.consent-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--yv-success);
+}
+
+.notes-box {
+  padding: 12px 14px;
+  background: var(--yv-surface-alt);
+  border: 1px solid var(--yv-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--yv-text-primary);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.vendor-dispatch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vendor-dispatch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid var(--yv-border);
+  border-radius: var(--radius-sm);
+  gap: 10px;
+  font-size: 0.83rem;
+}

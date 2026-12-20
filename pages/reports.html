@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics &amp; Reports — YAAVUM Admin Console</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/common/variables.css" />
+  <link rel="stylesheet" href="../css/common/reset.css" />
+  <link rel="stylesheet" href="../css/common/typography.css" />
+  <link rel="stylesheet" href="../css/common/buttons.css" />
+  <link rel="stylesheet" href="../css/common/forms.css" />
+  <link rel="stylesheet" href="../css/common/sidebar.css" />
+  <link rel="stylesheet" href="../css/common/header.css" />
+  <link rel="stylesheet" href="../css/common/responsive.css" />
+  <link rel="stylesheet" href="../css/admin/reports.css" />
+</head>
+<body data-page="reports" data-title="Analytics & Reports">
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+
+    <div class="app-main">
+      <div id="header-mount"></div>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <div class="page-header__title"><h1>Analytics, KPIs &amp; Support Reports</h1></div>
+            <p class="page-header__subtitle">Marketplace health scorecard aligned with Blueprint Section 8 (Revenue), 17 (KPIs) &amp; 18 (Risks).</p>
+          </div>
+          <div class="page-header__actions">
+            <button type="button" class="btn btn-secondary" id="print-report-btn">Print Report</button>
+            <button type="button" class="btn btn-primary" id="export-kpi-btn">Export Event Demand CSV</button>
+          </div>
+        </div>
+
+        <!-- Section 17 KPI Matrix -->
+        <section class="kpi-matrix">
+          <div class="kpi-box"><div class="kpi-box__area">Marketplace Liquidity</div><div class="kpi-box__metric" id="kpi-liquidity">0%</div><div class="kpi-box__note">Enquiries receiving ≥1 vendor reply</div></div>
+          <div class="kpi-box"><div class="kpi-box__area">Conversion</div><div class="kpi-box__metric" id="kpi-quote-conv">0%</div><div class="kpi-box__note">Enquiry-to-quotation rate</div></div>
+          <div class="kpi-box"><div class="kpi-box__area">Supply Quality</div><div class="kpi-box__metric" id="kpi-profile-avg">0%</div><div class="kpi-box__note">Average vendor profile completion</div></div>
+          <div class="kpi-box"><div class="kpi-box__area">Active Supply</div><div class="kpi-box__metric" id="kpi-active-supply">0</div><div class="kpi-box__note">Approved active vendors in pilot</div></div>
+          <div class="kpi-box"><div class="kpi-box__area">Retention</div><div class="kpi-box__metric" id="kpi-repeat-rate">34%</div><div class="kpi-box__note">Indicative repeat customer rate</div></div>
+          <div class="kpi-box"><div class="kpi-box__area">Operations</div><div class="kpi-box__metric" id="kpi-open-support">0</div><div class="kpi-box__note">Open complaints / deletion requests</div></div>
+        </section>
+
+        <!-- Charts Grid -->
+        <section class="reports-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">District Demand vs. Supply Index</h2>
+                <p class="card-subtitle">Identify supply gaps before expanding ad spend (Section 15)</p>
+              </div>
+            </div>
+            <div class="card-body" id="district-compare-chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Customer Enquiry Conversion Funnel</h2>
+                <p class="card-subtitle">December pilot cohort progression</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="funnel-list" id="funnel-container"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Top Occasion Categories by Enquiries</h2>
+                <p class="card-subtitle">Highest frequency event verticals</p>
+              </div>
+            </div>
+            <div class="card-body" id="top-events-chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Revenue Streams Readiness (Section 8)</h2>
+                <p class="card-subtitle">Phased monetisation roadmap — keep MVP free to seed supply</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table" style="min-width:460px;">
+                <thead><tr><th>Revenue Stream</th><th>When to Introduce</th><th>Status</th><th>Readiness</th></tr></thead>
+                <tbody id="revenue-streams-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Support & Reported Content Cases -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Support, Disputes &amp; Privacy Cases</h2>
+              <p class="card-subtitle">Tracked complaints, reported listings &amp; data deletion requests</p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>Case Type</th>
+                  <th>Summary &amp; Parties</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="support-tickets-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <div id="footer-mount"></div>
+    </div>
+  </div>
+
+  <script src="../js/common/navigation.js"></script>
+  <script src="../js/common/auth.js"></script>
+  <script src="../js/common/modal.js"></script>
+  <script src="../js/common/sidebar.js"></script>
+  <script src="../js/common/header.js"></script>
+  <script src="../js/admin/reports.js"></script>
+</body>
+</html>

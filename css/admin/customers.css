@@ -1,0 +1,64 @@
+/* ==========================================================================
+   YAAVUM Admin Panel — Customer Management (css/admin/customers.css)
+   ========================================================================== */
+
+.segment-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.segment-pill {
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  background: var(--yv-surface);
+  border: 1px solid var(--yv-border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--yv-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all var(--transition-fast);
+}
+
+.segment-pill:hover {
+  border-color: var(--yv-accent-500);
+  color: var(--yv-primary-900);
+}
+
+.segment-pill.active {
+  background: var(--yv-primary-900);
+  border-color: var(--yv-primary-900);
+  color: #FFFFFF;
+}
+
+.segment-pill span {
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  background: rgba(13, 122, 110, 0.12);
+}
+
+.segment-pill.active span {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.history-row {
+  padding: 10px 12px;
+  border: 1px solid var(--yv-border);
+  border-radius: var(--radius-sm);
+  background: var(--yv-surface-alt);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vendors — YAAVUM Admin Console</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/common/variables.css" />
+  <link rel="stylesheet" href="../css/common/reset.css" />
+  <link rel="stylesheet" href="../css/common/typography.css" />
+  <link rel="stylesheet" href="../css/common/buttons.css" />
+  <link rel="stylesheet" href="../css/common/forms.css" />
+  <link rel="stylesheet" href="../css/common/sidebar.css" />
+  <link rel="stylesheet" href="../css/common/header.css" />
+  <link rel="stylesheet" href="../css/common/responsive.css" />
+  <link rel="stylesheet" href="../css/admin/vendors.css" />
+</head>
+<body data-page="vendors" data-title="Vendors">
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+
+    <div class="app-main">
+      <div id="header-mount"></div>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <div class="page-header__title"><h1>Vendor Management</h1></div>
+            <p class="page-header__subtitle">Onboard local service providers, verify documents, manage multi-service tags &amp; track response SLAs.</p>
+          </div>
+          <div class="page-header__actions">
+            <button type="button" class="btn btn-secondary" id="export-vendors-btn">Export CSV</button>
+            <button type="button" class="btn btn-primary" id="open-add-vendor-btn">+ Onboard Vendor</button>
+          </div>
+        </div>
+
+        <section class="vendor-tier-strip">
+          <div class="tier-mini"><span class="tier-mini__label">Platform Partners</span><span class="tier-mini__val" id="tier-partner">0</span></div>
+          <div class="tier-mini"><span class="tier-mini__label">Documents Reviewed</span><span class="tier-mini__val" id="tier-reviewed">0</span></div>
+          <div class="tier-mini"><span class="tier-mini__label">Pending Approval</span><span class="tier-mini__val text-warning" id="tier-pending">0</span></div>
+          <div class="tier-mini"><span class="tier-mini__label">Urgent Funeral Opt-in</span><span class="tier-mini__val" style="color:var(--yv-urgent)" id="tier-urgent">0</span></div>
+        </section>
+
+        <section class="card">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <div class="search-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="vendor-search" class="form-control" placeholder="Search vendor, owner, ID, district..." />
+              </div>
+              <select id="filter-status" class="form-select filter-select">
+                <option value="">All Statuses</option>
+                <option value="Approved">Approved</option>
+                <option value="Pending Review">Pending Review</option>
+                <option value="Suspended">Suspended</option>
+              </select>
+              <select id="filter-district" class="form-select filter-select">
+                <option value="">All Districts</option>
+              </select>
+              <select id="filter-service" class="form-select filter-select">
+                <option value="">All Service Groups</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="businessName">Vendor ↕</th>
+                  <th>Service Groups</th>
+                  <th class="sortable" data-sort="district">Location ↕</th>
+                  <th>Verification Tier</th>
+                  <th class="sortable" data-sort="responseRate">Response Rate ↕</th>
+                  <th class="sortable" data-sort="status">Status ↕</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="vendors-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <span id="vendors-count-label">Showing 0 vendors</span>
+            <span>Click a column header with ↕ to sort</span>
+          </div>
+        </section>
+      </main>
+
+      <div id="footer-mount"></div>
+    </div>
+  </div>
+
+  <!-- Onboard Vendor Modal -->
+  <div class="modal-backdrop" id="add-vendor-modal" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="add-vendor-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="add-vendor-title">Onboard New Vendor (Section 6.1)</h3>
+        <button type="button" class="btn-icon" data-modal-close="add-vendor-modal">&times;</button>
+      </div>
+      <form id="add-vendor-form" novalidate>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Business Name <span class="req">*</span></label>
+              <input type="text" name="businessName" class="form-control" placeholder="e.g., Kaveri Catering Services" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Owner / Contact Person <span class="req">*</span></label>
+              <input type="text" name="owner" class="form-control" placeholder="e.g., S. Natarajan" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number <span class="req">*</span></label>
+              <input type="tel" name="phone" class="form-control" placeholder="+91 98400 00000" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Business Email <span class="req">*</span></label>
+              <input type="email" name="email" class="form-control" placeholder="contact@business.in" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">District</label>
+              <select name="district" id="vendor-district-input" class="form-select"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">City / Locality <span class="req">*</span></label>
+              <input type="text" name="locality" class="form-control" placeholder="e.g., T. Nagar / RS Puram" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Pricing Model</label>
+              <select name="pricingModel" class="form-select">
+                <option>Starting Price</option>
+                <option>Per Plate</option>
+                <option>Per Event</option>
+                <option>Per Vehicle</option>
+                <option>Package Price</option>
+                <option>Quotation-Only</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Indicative Starting Price (₹)</label>
+              <input type="number" name="startingPrice" class="form-control" min="0" placeholder="0 for quotation-only" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Service Groups (multi-service allowed) <span class="req">*</span></label>
+              <div class="checkbox-grid" id="vendor-services-checks"></div>
+            </div>
+            <div class="form-group full">
+              <label class="checkbox-label">
+                <input type="checkbox" name="urgentOptIn" />
+                <span>Explicitly opted into urgent funeral enquiries with confirmed 24x7 response process (Section 10)</span>
+              </label>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Notes / Verification Remarks</label>
+              <textarea name="notes" class="form-textarea" placeholder="Add capacity, specialties, or document remarks..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close="add-vendor-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add to Verification Queue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/common/navigation.js"></script>
+  <script src="../js/common/auth.js"></script>
+  <script src="../js/common/modal.js"></script>
+  <script src="../js/common/validation.js"></script>
+  <script src="../js/common/sidebar.js"></script>
+  <script src="../js/common/header.js"></script>
+  <script src="../js/admin/vendors.js"></script>
+</body>
+</html>

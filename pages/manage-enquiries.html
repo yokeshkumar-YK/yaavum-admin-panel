@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enquiries — YAAVUM Admin Console</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/common/variables.css" />
+  <link rel="stylesheet" href="../css/common/reset.css" />
+  <link rel="stylesheet" href="../css/common/typography.css" />
+  <link rel="stylesheet" href="../css/common/buttons.css" />
+  <link rel="stylesheet" href="../css/common/forms.css" />
+  <link rel="stylesheet" href="../css/common/sidebar.css" />
+  <link rel="stylesheet" href="../css/common/header.css" />
+  <link rel="stylesheet" href="../css/common/responsive.css" />
+  <link rel="stylesheet" href="../css/admin/enquiries.css" />
+</head>
+<body data-page="enquiries" data-title="Enquiries">
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+
+    <div class="app-main">
+      <div id="header-mount"></div>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <div class="page-header__title">
+              <h1>Customer Enquiries</h1>
+              <span class="badge badge-info no-dot">Enquiry-First MVP</span>
+            </div>
+            <p class="page-header__subtitle">Monitor lead dispatch, consent timestamps, response SLAs, and sensitive urgent funeral requests.</p>
+          </div>
+          <div class="page-header__actions">
+            <button type="button" class="btn btn-secondary" id="export-enquiries-btn">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="callout warning">
+          <div class="callout__body">
+            <strong>Positioning Rule (Section 2.3):</strong> Submissions in this queue are clearly labelled as <strong>enquiries</strong> — not confirmed bookings or guaranteed availability — until the vendor responds and confirms terms directly or via Phase 2 quotation flow.
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="all">All Enquiries <span class="tab-count" id="tab-count-all">0</span></button>
+            <button type="button" class="tab-btn" data-tab="awaiting">Awaiting / SLA <span class="tab-count" id="tab-count-awaiting">0</span></button>
+            <button type="button" class="tab-btn" data-tab="responded">Responded / Quoted <span class="tab-count" id="tab-count-responded">0</span></button>
+            <button type="button" class="tab-btn" data-tab="urgent">Urgent Funeral <span class="tab-count" id="tab-count-urgent">0</span></button>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <div class="search-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="enquiry-search" class="form-control" placeholder="Search ENQ ID, customer, event, locality..." />
+              </div>
+              <select id="enquiry-district-filter" class="form-select filter-select">
+                <option value="">All Districts</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Enquiry ID</th>
+                  <th>Occasion &amp; Service</th>
+                  <th>Customer / Location</th>
+                  <th>Event Date</th>
+                  <th>Response SLA</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="enquiries-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <div id="footer-mount"></div>
+    </div>
+  </div>
+
+  <script src="../js/common/navigation.js"></script>
+  <script src="../js/common/auth.js"></script>
+  <script src="../js/common/modal.js"></script>
+  <script src="../js/common/sidebar.js"></script>
+  <script src="../js/common/header.js"></script>
+  <script src="../js/admin/enquiries.js"></script>
+</body>
+</html>

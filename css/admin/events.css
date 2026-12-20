@@ -1,0 +1,97 @@
+/* ==========================================================================
+   YAAVUM Admin Panel — Events Taxonomy (css/admin/events.css)
+   16 Main Explore Events Categories + Bilingual Tamil/English Labels
+   ========================================================================== */
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.event-card {
+  background: var(--yv-surface);
+  border: 1px solid var(--yv-border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.event-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--yv-border-strong);
+}
+
+.event-card.sensitive {
+  border-color: var(--yv-urgent-border);
+  background: linear-gradient(180deg, var(--yv-urgent-bg) 0%, #FFFFFF 36%);
+}
+
+.event-card.inactive {
+  opacity: 0.65;
+}
+
+.event-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.event-card__title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--yv-text-primary);
+}
+
+.event-card__examples {
+  font-size: 0.8rem;
+  color: var(--yv-text-secondary);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.event-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--yv-border);
+  font-size: 0.76rem;
+  color: var(--yv-text-muted);
+}
+
+.view-toggle {
+  display: inline-flex;
+  background: var(--yv-surface);
+  border: 1px solid var(--yv-border);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+
+.view-toggle button {
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--yv-text-secondary);
+}
+
+.view-toggle button.active {
+  background: var(--yv-primary-900);
+  color: #FFFFFF;
+}
+
+@media (max-width: 1120px) {
+  .events-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .events-grid { grid-template-columns: 1fr; }
+}

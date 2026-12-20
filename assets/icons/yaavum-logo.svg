@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48" role="img" aria-label="YAAVUM Admin">
+  <defs>
+    <linearGradient id="yvGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D7A6E"/>
+      <stop offset="100%" stop-color="#0D3B38"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="40" height="40" rx="11" fill="url(#yvGrad)"/>
+  <!-- Stylized lotus/diamond emblem symbolizing Tamil Nadu ceremonies & unity -->
+  <path d="M22 12 L31 21 L22 36 L13 21 Z" fill="none" stroke="#E6F4F1" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M22 16 L22 30 M16 21 L22 26 L28 21" fill="none" stroke="#7FE3D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="54" y="25" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="20" font-weight="800" letter-spacing="1.4" fill="#FFFFFF">YAAVUM</text>
+  <text x="54" y="38" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.6" fill="#8CD6CA">ADMIN CONSOLE</text>
+</svg>

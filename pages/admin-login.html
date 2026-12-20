@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — YAAVUM Admin Console</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/common/variables.css" />
+  <link rel="stylesheet" href="../css/common/reset.css" />
+  <link rel="stylesheet" href="../css/common/typography.css" />
+  <link rel="stylesheet" href="../css/common/buttons.css" />
+  <link rel="stylesheet" href="../css/common/forms.css" />
+  <link rel="stylesheet" href="../css/admin/login.css" />
+</head>
+<body>
+  <main class="login-page">
+    <!-- Left Branding Panel -->
+    <section class="login-brand">
+      <div class="login-brand__logo">
+        <img src="../assets/icons/yaavum-logo.svg" alt="YAAVUM Admin Console" />
+      </div>
+
+      <div class="login-brand__content">
+        <div class="login-brand__eyebrow">Tamil Nadu-First Marketplace • Blueprint v1.0</div>
+        <h1>One console to operate, verify &amp; govern YAAVUM.</h1>
+        <p>Manage local vendors, bilingual Tamil &amp; English event categories, customer enquiries, sensitive urgent funeral requests, and marketplace trust across Tamil Nadu.</p>
+
+        <div class="login-highlights">
+          <div class="login-highlight">
+            <strong>16</strong>
+            <span>Event Categories</span>
+          </div>
+          <div class="login-highlight">
+            <strong>12</strong>
+            <span>Service Groups</span>
+          </div>
+          <div class="login-highlight">
+            <strong>7+</strong>
+            <span>Pilot TN Districts</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-brand__footer">
+        <span>Enquiry-led MVP Governance</span>
+        <span>Role-Based Access Control (Demo Mode)</span>
+      </div>
+    </section>
+
+    <!-- Right Sign-In Form -->
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="login-card__header">
+          <h2>Sign in to Admin</h2>
+          <p>Use your staff credentials or pick a demo role below.</p>
+        </div>
+
+        <form id="admin-login-form" class="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">Work Email</label>
+            <input type="email" id="login-email" name="email" class="form-control" placeholder="admin@yaavum.in" value="admin@yaavum.in" autocomplete="username" />
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="login-password" name="password" class="form-control" placeholder="Enter password" value="yaavum2026" autocomplete="current-password" />
+              <button type="button" class="password-toggle" id="toggle-password-btn" aria-label="Toggle password visibility">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <span class="form-error"></span>
+          </div>
+
+          <div class="login-row">
+            <label class="checkbox-label">
+              <input type="checkbox" checked />
+              <span>Keep me signed in</span>
+            </label>
+            <a href="dashboard.html" class="text-accent font-semibold text-xs">Skip to demo dashboard →</a>
+          </div>
+
+          <div id="login-error-box" class="form-error" style="min-height:0;"></div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Sign In to Console</button>
+        </form>
+
+        <div class="demo-roles">
+          <div class="demo-roles__label">Quick Demo Roles (Section 14 RBAC)</div>
+          <div class="demo-role-grid">
+            <button type="button" class="demo-role-btn" data-demo-email="admin@yaavum.in">
+              Admin<span>Full access</span>
+            </button>
+            <button type="button" class="demo-role-btn" data-demo-email="moderator@yaavum.in">
+              Moderator<span>Reviews &amp; KYC</span>
+            </button>
+            <button type="button" class="demo-role-btn" data-demo-email="support@yaavum.in">
+              Support<span>Cases &amp; Leads</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/common/navigation.js"></script>
+  <script src="../js/common/auth.js"></script>
+  <script src="../js/common/validation.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('admin-login-form');
+      const emailInput = document.getElementById('login-email');
+      const passInput = document.getElementById('login-password');
+      const errorBox = document.getElementById('login-error-box');
+
+      document.getElementById('toggle-password-btn').addEventListener('click', () => {
+        passInput.type = passInput.type === 'password' ? 'text' : 'password';
+      });
+
+      document.querySelectorAll('[data-demo-email]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          emailInput.value = btn.getAttribute('data-demo-email');
+          passInput.value = 'yaavum2026';
+          form.dispatchEvent(new Event('submit'));
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        errorBox.textContent = '';
+        if (!YAAVUMValidate.requireFields(form, [
+          { name: 'email', required: true, type: 'email' },
+          { name: 'password', required: true, minLength: 4 }
+        ])) return;
+
+        const res = YAAVUMAuth.login(emailInput.value, passInput.value);
+        if (!res.ok) {
+          errorBox.textContent = res.error;
+          return;
+        }
+        window.location.href = 'dashboard.html';
+      });
+    })();
+  </script>
+</body>
+</html>

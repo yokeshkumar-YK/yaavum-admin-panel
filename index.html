@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="refresh" content="0; url=pages/dashboard.html" />
+  <title>YAAVUM Admin Console</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="css/common/variables.css" />
+  <link rel="stylesheet" href="css/common/reset.css" />
+  <link rel="stylesheet" href="css/common/typography.css" />
+  <link rel="stylesheet" href="css/common/buttons.css" />
+</head>
+<body style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;background:var(--yv-primary-950);">
+  <div class="card" style="max-width:440px;width:100%;padding:32px;text-align:center;">
+    <img src="assets/icons/favicon.svg" alt="YAAVUM" width="48" height="48" style="margin:0 auto 14px;" />
+    <h1 style="margin-bottom:6px;">YAAVUM Admin Console</h1>
+    <p class="text-sm" style="margin-bottom:20px;">Opening the Tamil Nadu-first Event &amp; Vendor Marketplace dashboard...</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <a href="pages/dashboard.html" class="btn btn-primary">Open Dashboard</a>
+      <a href="pages/admin-login.html" class="btn btn-secondary">Role Sign In</a>
+    </div>
+  </div>
+  <script>
+    // Redirect cleanly to dashboard on entry; demo session initializes automatically
+    window.location.replace('pages/dashboard.html');
+  </script>
+</body>
+</html>

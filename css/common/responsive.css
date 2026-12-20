@@ -1,0 +1,103 @@
+/* ==========================================================================
+   YAAVUM Admin Panel — Responsive Media Queries (css/common/responsive.css)
+   Desktop-first with crisp tablet & mobile breakpoints
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .header-search {
+    max-width: 220px;
+  }
+}
+
+@media (max-width: 960px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+  }
+
+  body.sidebar-mobile-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .app-main,
+  body.sidebar-collapsed .app-main {
+    margin-left: 0;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .sidebar__collapse-btn {
+    display: none;
+  }
+
+  .top-header {
+    padding: 0 16px;
+  }
+
+  .page-content {
+    padding: 18px 16px 32px;
+  }
+
+  .region-pill {
+    display: none;
+  }
+
+  .header-search {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid,
+  .detail-grid,
+  .checkbox-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-btn__info {
+    display: none;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-header__actions {
+    width: 100%;
+  }
+
+  .page-header__actions .btn {
+    flex: 1;
+  }
+
+  .toolbar {
+    padding: 12px 14px;
+  }
+
+  .search-box {
+    max-width: none;
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .filter-select {
+    flex: 1 1 130px;
+  }
+
+  .app-footer {
+    padding: 12px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

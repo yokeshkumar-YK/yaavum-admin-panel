@@ -1,0 +1,278 @@
+/* ==========================================================================
+   YAAVUM Admin Panel — Top Header Bar (css/common/header.css)
+   ========================================================================== */
+
+.top-header {
+  height: var(--header-height);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--yv-border);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+}
+
+.top-header__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.mobile-menu-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  align-items: center;
+  justify-content: center;
+  color: var(--yv-text-primary);
+  border: 1px solid var(--yv-border);
+}
+
+.mobile-menu-btn:hover {
+  background: var(--yv-surface-hover);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  color: var(--yv-text-muted);
+  white-space: nowrap;
+}
+
+.breadcrumb strong {
+  color: var(--yv-text-primary);
+  font-weight: 700;
+}
+
+.header-search {
+  position: relative;
+  max-width: 300px;
+  width: 100%;
+  margin-left: 16px;
+}
+
+.header-search svg {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--yv-text-muted);
+  pointer-events: none;
+}
+
+.header-search input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 34px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--yv-border);
+  background: var(--yv-bg);
+  font-size: 0.82rem;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.header-search input:focus {
+  outline: none;
+  background: var(--yv-surface);
+  border-color: var(--yv-accent-500);
+}
+
+.top-header__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.region-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+  background: var(--yv-accent-50);
+  color: var(--yv-primary-800);
+  border: 1px solid var(--yv-accent-100);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.region-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--yv-accent-500);
+}
+
+/* Header Dropdown Triggers */
+.dropdown {
+  position: relative;
+}
+
+.notif-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--yv-text-secondary);
+  border: 1px solid var(--yv-border);
+  position: relative;
+  transition: background var(--transition-fast);
+}
+
+.notif-btn:hover {
+  background: var(--yv-surface-hover);
+  color: var(--yv-primary-900);
+}
+
+.notif-dot {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: var(--radius-full);
+  background: var(--yv-danger);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+.profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 10px 4px 5px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--yv-border);
+  background: var(--yv-surface);
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.profile-btn:hover {
+  background: var(--yv-surface-hover);
+  border-color: var(--yv-border-strong);
+}
+
+.profile-btn__avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--yv-primary-900), var(--yv-accent-600));
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-btn__info {
+  text-align: left;
+  line-height: 1.2;
+}
+
+.profile-btn__name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--yv-text-primary);
+}
+
+.profile-btn__role {
+  font-size: 0.69rem;
+  color: var(--yv-text-muted);
+}
+
+/* Dropdown Menus */
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 240px;
+  background: var(--yv-surface);
+  border: 1px solid var(--yv-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  z-index: var(--z-dropdown);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+  overflow: hidden;
+}
+
+.dropdown-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu.wide { width: 320px; }
+
+.dropdown-header {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--yv-border);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--yv-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 0.83rem;
+  color: var(--yv-text-primary);
+  text-align: left;
+  transition: background var(--transition-fast);
+}
+
+.dropdown-item:hover {
+  background: var(--yv-surface-hover);
+}
+
+.dropdown-item.danger { color: var(--yv-danger); }
+.dropdown-item.danger:hover { background: var(--yv-danger-bg); }
+
+.dropdown-divider {
+  height: 1px;
+  background: var(--yv-border);
+  margin: 4px 0;
+}
+
+.notif-item {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--yv-border);
+  font-size: 0.8rem;
+  display: flex;
+  gap: 10px;
+}
+
+.notif-item:last-child { border-bottom: none; }
+.notif-item:hover { background: var(--yv-surface-alt); }
+.notif-item__dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; background: var(--yv-accent-500); }
+.notif-item__dot.urgent { background: var(--yv-urgent); }
+.notif-item__dot.warn { background: var(--yv-warning); }
+.notif-item__time { font-size: 0.71rem; color: var(--yv-text-muted); margin-top: 2px; }

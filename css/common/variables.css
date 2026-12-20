@@ -1,0 +1,95 @@
+/* ==========================================================================
+   YAAVUM Admin Panel — Design Tokens & CSS Variables (css/common/variables.css)
+   Brand palette derived from the YAAVUM Business Blueprint v1.0
+   Tamil Nadu-first Event & Vendor Marketplace
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --yv-primary-950: #072220;
+  --yv-primary-900: #0D3B38;
+  --yv-primary-800: #0F4B47;
+  --yv-primary-700: #0D6158;
+  --yv-accent-600: #0D7A6E;
+  --yv-accent-500: #119486;
+  --yv-accent-400: #2CB5A6;
+  --yv-accent-100: #DCF2EE;
+  --yv-accent-50:  #EFF9F7;
+
+  /* Neutral Surfaces */
+  --yv-bg: #F4F7F6;
+  --yv-surface: #FFFFFF;
+  --yv-surface-alt: #F9FBFA;
+  --yv-surface-hover: #F0F5F4;
+  --yv-border: #DFE7E5;
+  --yv-border-strong: #C5D3CF;
+
+  /* Typography Colors */
+  --yv-text-primary: #102423;
+  --yv-text-secondary: #4B6361;
+  --yv-text-muted: #708886;
+  --yv-text-inverse: #FFFFFF;
+
+  /* Semantic Status Colors */
+  --yv-success: #0F7A4D;
+  --yv-success-bg: #E5F6EE;
+  --yv-success-border: #B5E3CC;
+
+  --yv-warning: #B45309;
+  --yv-warning-bg: #FEF3C7;
+  --yv-warning-border: #FCD34D;
+
+  --yv-danger: #B42318;
+  --yv-danger-bg: #FEECEB;
+  --yv-danger-border: #F9C0BC;
+
+  --yv-info: #1D4ED8;
+  --yv-info-bg: #EBF2FF;
+  --yv-info-border: #BFDBFE;
+
+  --yv-purple: #6D28D9;
+  --yv-purple-bg: #F3EEFF;
+  --yv-purple-border: #DDD0FB;
+
+  /* Funeral / Urgent Dignity Accent (calm muted slate-burgundy, never flashy) */
+  --yv-urgent: #7A2E3A;
+  --yv-urgent-bg: #FBF1F3;
+  --yv-urgent-border: #E8C5CB;
+
+  /* Layout Dimensions */
+  --sidebar-width: 262px;
+  --sidebar-collapsed: 76px;
+  --header-height: 68px;
+  --container-max: 1480px;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Border Radius */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(7, 34, 32, 0.04);
+  --shadow-sm: 0 2px 8px rgba(7, 34, 32, 0.06);
+  --shadow-md: 0 8px 24px rgba(7, 34, 32, 0.08);
+  --shadow-lg: 0 18px 40px rgba(7, 34, 32, 0.14);
+
+  /* Transitions */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 160ms var(--ease);
+  --transition-base: 240ms var(--ease);
+
+  /* Z-index Scale */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-sidebar: 40;
+  --z-backdrop: 45;
+  --z-dropdown: 60;
+  --z-modal: 80;
+  --z-toast: 100;
+}

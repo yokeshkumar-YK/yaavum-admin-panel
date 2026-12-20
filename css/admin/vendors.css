@@ -1,0 +1,97 @@
+/* ==========================================================================
+   YAAVUM Admin Panel — Vendor Management (css/admin/vendors.css)
+   ========================================================================== */
+
+.vendor-tier-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.tier-mini {
+  background: var(--yv-surface);
+  border: 1px solid var(--yv-border);
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tier-mini__label {
+  font-size: 0.78rem;
+  color: var(--yv-text-secondary);
+  font-weight: 600;
+}
+
+.tier-mini__val {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--yv-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #92400E;
+  background: #FEF3C7;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+}
+
+.response-meter {
+  min-width: 96px;
+}
+
+.response-meter__val {
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.doc-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.doc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border: 1px solid var(--yv-border);
+  border-radius: var(--radius-sm);
+  background: var(--yv-surface-alt);
+  font-size: 0.82rem;
+}
+
+.urgent-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  background: var(--yv-urgent-bg);
+  color: var(--yv-urgent);
+  border: 1px solid var(--yv-urgent-border);
+  font-size: 0.69rem;
+  font-weight: 700;
+  margin-top: 3px;
+}
+
+@media (max-width: 960px) {
+  .vendor-tier-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .vendor-tier-strip { grid-template-columns: 1fr; }
+}

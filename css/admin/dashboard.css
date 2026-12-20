@@ -1,0 +1,214 @@
+/* ==========================================================================
+   YAAVUM Admin Panel — Executive Dashboard (css/admin/dashboard.css)
+   ========================================================================== */
+
+.north-star-banner {
+  background: linear-gradient(120deg, var(--yv-primary-950) 0%, var(--yv-primary-800) 60%, var(--yv-accent-600) 100%);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+
+.north-star__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8CD6CA;
+  margin-bottom: 4px;
+}
+
+.north-star__title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+
+.north-star__desc {
+  font-size: 0.82rem;
+  color: #CBE4DF;
+  max-width: 620px;
+}
+
+.north-star__metric {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.north-star__kpi {
+  text-align: right;
+}
+
+.north-star__kpi strong {
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #5EEAD4;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.north-star__kpi span {
+  font-size: 0.72rem;
+  color: #CBE4DF;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.dashboard-grid--even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  min-height: 248px;
+}
+
+.chart-svg {
+  width: 100%;
+  height: 248px;
+  overflow: visible;
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 0.76rem;
+  color: var(--yv-text-secondary);
+}
+
+.chart-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-legend__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* Pending verification list */
+.queue-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.queue-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--yv-border);
+  transition: background var(--transition-fast);
+}
+
+.queue-item:last-child { border-bottom: none; }
+.queue-item:hover { background: var(--yv-surface-alt); }
+
+.queue-item__main {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+}
+
+.queue-item__info {
+  min-width: 0;
+}
+
+.queue-item__title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--yv-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.queue-item__meta {
+  font-size: 0.74rem;
+  color: var(--yv-text-muted);
+}
+
+/* Activity Timeline */
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.activity-item {
+  display: flex;
+  gap: 12px;
+  font-size: 0.83rem;
+}
+
+.activity-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+  background: var(--yv-accent-500);
+}
+
+.activity-dot.warn { background: var(--yv-warning); }
+.activity-dot.danger { background: var(--yv-danger); }
+.activity-dot.urgent { background: var(--yv-urgent); }
+
+.activity-item__time {
+  font-size: 0.72rem;
+  color: var(--yv-text-muted);
+  margin-top: 2px;
+}
+
+/* District bars */
+.district-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.district-row__head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.81rem;
+  margin-bottom: 5px;
+}
+
+.district-row__head strong { color: var(--yv-text-primary); }
+.district-row__head span { color: var(--yv-text-muted); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 1100px) {
+  .dashboard-grid,
+  .dashboard-grid--even {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .north-star__kpi { text-align: left; }
+}

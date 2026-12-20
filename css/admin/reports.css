@@ -1,0 +1,99 @@
+/* ==========================================================================
+   YAAVUM Admin Panel — Analytics & Reports (css/admin/reports.css)
+   ========================================================================== */
+
+.reports-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.funnel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.funnel-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.funnel-row__head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+}
+
+.funnel-bar-track {
+  height: 22px;
+  background: var(--yv-surface-hover);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.funnel-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--yv-primary-900), var(--yv-accent-500));
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.kpi-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.kpi-box {
+  background: var(--yv-surface);
+  border: 1px solid var(--yv-border);
+  border-radius: var(--radius-md);
+  padding: 15px 17px;
+}
+
+.kpi-box__area {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--yv-accent-600);
+  margin-bottom: 5px;
+}
+
+.kpi-box__metric {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--yv-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-box__note {
+  font-size: 0.75rem;
+  color: var(--yv-text-muted);
+  margin-top: 3px;
+}
+
+@media (max-width: 1050px) {
+  .reports-grid { grid-template-columns: 1fr; }
+  .kpi-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .kpi-matrix { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .sidebar, .top-header, .page-header__actions, .app-footer { display: none !important; }
+  .app-main { margin-left: 0 !important; }
+  .page-content { padding: 0 !important; }
+}
